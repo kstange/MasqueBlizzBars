@@ -1,3 +1,7 @@
+# Version 12.1.7.1
+
+- Fixed handling of Spell Flyouts in Retail 12.1.7 and Forever
+
 # Version 12.1.7.0
 
 - Updated TOC for Retail 12.1.7
