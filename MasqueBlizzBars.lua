@@ -88,23 +88,9 @@ end
 
 -- Spell Flyout buttons are created as needed when a flyout is opened, so
 -- check for any new buttons any time that happens
-function Addon:SpellFlyout_Toggle(_, flyoutID)
-	local _, _, numSlots, _ = GetFlyoutInfo(flyoutID)
-	local activeSlots = 0
-        for slot = 1, numSlots do
-		local _, _, isKnown, _, _ = GetFlyoutSlotInfo(flyoutID, slot)
-		if (isKnown) then
-			activeSlots = activeSlots + 1
-		end
-	end
-
-	-- Skin any extra buttons found
+function Addon:SpellFlyout_Toggle()
 	local bar = Groups.SpellFlyout
-	local numButtons = bar.Buttons.SpellFlyoutPopupButton
-        if (numButtons < activeSlots) then
-		bar.Buttons.SpellFlyoutPopupButton = activeSlots
-		Core:Skin(bar.Buttons, bar.Group)
-	end
+	Core:Skin(bar.Buttons, bar.Group)
 end
 
 -- This helper gets attached to BuffBarCooldownViewer to return a table of icon frames
@@ -283,7 +269,7 @@ function Addon:Init()
 	end
 
 	-- Spell Flyout
-	if Core:CheckVersion({ 70003, nil, 16001, 20000 }) then
+	if Core:CheckVersion({ 120107, nil, 16001, 20000 }) then
 		hooksecurefunc(SpellFlyout, "Toggle",
 		               Addon.SpellFlyout_Toggle)
 	end
